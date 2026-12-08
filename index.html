@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dirt Trackerz | The Home of Dirt Track Racing</title>
+<title>Dirt Trackers United | The Home of Dirt Track Racing</title>
 <style>
 :root{
   --red:#d71930;
@@ -387,7 +387,7 @@ a{color:var(--gold)}
 </style>
 
 <style>
-/* DIRT TRACKERZ — metallic broadcast profile theme */
+/* DIRT TRACKERS UNITED — metallic broadcast profile theme */
 .dtz-metal-profile{--pipe:#e8b84d;--pipe-shadow:#77500f}
 .dtz-metal-cover{height:clamp(170px,28vw,285px);position:relative;background:linear-gradient(115deg,#640a20,#ba1934,#160c13);border:3px solid #d5a744;border-bottom:5px solid #f1c85c;box-shadow:inset 0 2px 3px #fff8,0 5px 15px #000a;background-size:cover;background-position:center}
 .dtz-metal-cover .dtz-cover-edit{position:absolute;right:13px;top:13px}
@@ -422,13 +422,70 @@ a{color:var(--gold)}
 <style>
 .dtz-actions{display:flex;align-items:stretch;gap:0;margin-top:17px;padding:7px 2px;border-top:1px solid #a27b39;border-bottom:1px solid #34373b;background:linear-gradient(180deg,#17191c,#0c0d0f);width:100%}.dtz-action{min-height:46px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;flex:1 1 0;min-width:0;border:0;border-right:1px solid #4a4b4d;border-radius:0;background:transparent;color:#e9e9e9;box-shadow:none;padding:5px 7px;cursor:pointer;font-size:clamp(10px,2.1vw,14px);font-weight:600;white-space:nowrap}.dtz-action:last-child{border-right:0}.dtz-action:hover{background:#ffffff0c}.dtz-action.selected{background:#9f173022;color:#f4d5dc}.dtz-action.selected svg{filter:drop-shadow(0 0 3px #bd263c)}.dtz-action svg{height:29px;width:31px;flex-shrink:0}.dtz-action .dtz-count{font-size:clamp(11px,2.2vw,14px);color:#e7e7e7;font-weight:700}.dtz-action .dtz-caption{font-size:clamp(9px,1.9vw,13px);letter-spacing:0;font-weight:600}.dtz-action:focus-visible{outline:2px solid #fff;outline-offset:-2px}@media(max-width:390px){.dtz-action{gap:4px;padding:5px 3px}.dtz-action svg{height:24px;width:25px}.dtz-action .dtz-caption{font-size:9px}}.dtz-post-meta{font-size:12px;color:#aaa;margin-top:5px}.dtz-comments{margin-top:14px;border-top:1px solid #6c512e;padding-top:12px}.dtz-comment{padding:10px 0;border-bottom:1px solid #383b40}.dtz-comment strong{color:#edbd60}.dtz-post-link{background:transparent;border:0;color:#f3c96e;text-decoration:underline;cursor:pointer;padding:0}.dtz-share-note{border-left:3px solid #e4b452;padding-left:12px;color:#d2c6b5;margin:12px 0}.dtz-action:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
+
+<style id="dtu-themes">
+/* Appearance changes only; existing Supabase code and data identifiers stay intact. */
+:root {color-scheme:dark}
+body[data-theme="day"] {
+ --bg:#f7f6f2;--panel:#fff;--line:#d6c6a7;--muted:#4d5159;--white:#17191d;
+ color-scheme:light;
+ background:linear-gradient(180deg,#fffaf0,#f7f6f2 420px);
+ color:#17191d;
+}
+body[data-theme="day"] .top,body[data-theme="day"] .mobilebar {background:#fffdf7f5;border-color:#d4b16c}
+body[data-theme="day"] .card,body[data-theme="day"] .info,body[data-theme="day"] .stat,
+body[data-theme="day"] .tile,body[data-theme="day"] .dtz-metal-content {
+ background:linear-gradient(145deg,#fff,#f4f0e7);color:#17191d;border-color:#c8a55e;
+ box-shadow:0 4px 15px #32220b15;
+}
+body[data-theme="day"] .nav button,body[data-theme="day"] .mobilebar button {color:#252525}
+body[data-theme="day"] .nav button.active,body[data-theme="day"] .nav button:hover {background:#f5e4c8;color:#710d20;border-color:#c8a55e}
+body[data-theme="day"] .tile small,body[data-theme="day"] .stat small {color:#4b4b4b}
+body[data-theme="day"] .dtz-metal-identity,body[data-theme="day"] .profilehero {background:linear-gradient(110deg,#fff6e5,#f7f4ed);color:#191919}
+body[data-theme="day"] .dtz-metal-bar {background:linear-gradient(#fff,#e9e1d4);color:#161616;text-shadow:none}
+body[data-theme="day"] .dtz-metal-bar strong {text-shadow:none}
+body[data-theme="day"] .dtz-metal-bar .dtz-metal-desc {color:#454545}
+body[data-theme="day"] .dtz-metal-bar.active {background:linear-gradient(#ff6678,#bd1933);color:white}
+body[data-theme="day"] .dtz-metal-bar.active .dtz-metal-desc {color:white}
+body[data-theme="day"] .dtz-actions {background:#f8f5ee}
+body[data-theme="day"] .dtz-action,body[data-theme="day"] .dtz-action .dtz-count {color:#222}
+body[data-theme="day"] .dtz-action.selected {background:#f6dbe0}
+body[data-theme="day"] .tab,body[data-theme="day"] .btn.dark {background:#f0e8dc;color:#191919;border-color:#b9a17d}
+body[data-theme="day"] .field,body[data-theme="day"] .auth-grid input,
+body[data-theme="day"] .auth-grid select,body[data-theme="day"] .auth-grid textarea,
+body[data-theme="day"] .search input,body[data-theme="day"] .dtz-find {
+ background:#fff;color:#171717;border-color:#b7a17e;
+}
+body[data-theme="day"] .modal,body[data-theme="day"] .searchdrop {background:#fffaf0;color:#191919}
+body[data-theme="day"] .searchdrop button {color:#191919}
+body[data-theme="day"] .dtz-presenting,body[data-theme="day"] .sponsor {background:#f5ecda;color:#191919}
+body[data-theme="day"] .dtz-discovery-head {background:linear-gradient(110deg,#fff3d9,#f5e7d7);color:#191919}
+body[data-theme="day"] .notice {background:#fff4d9;color:#5b3915}
+body[data-theme="day"] .dtz-hero,body[data-theme="day"] .dtz-hero p {color:white}
+body[data-theme="day"] .dtz-hero .eyebrow {color:#ffe2a4}
+body[data-theme="day"] .dtz-media-options label {background:#fff7e8;color:#191919}
+body[data-theme="day"] .dtz-media-agreement {background:white;color:#191919}
+.dtu-theme-control{display:flex;align-items:center;gap:5px}
+.dtu-theme-control select{max-width:112px;border:1px solid #c8a55e;border-radius:5px;padding:8px 4px;background:var(--panel);color:var(--white);font-weight:700}
+.dtz-profile-bio{margin:4px 0 8px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.dtz-profile-bio:empty{display:none}
+@media(max-width:720px){
+ .dtu-theme-control select{max-width:75px;font-size:11px;padding:7px 2px}
+ .topin{flex-wrap:wrap}
+ .topactions{gap:5px}
+ .logo{font-size:clamp(16px,4vw,24px);white-space:normal}
+ .dtz-actions{flex-wrap:wrap;gap:4px}
+ .dtz-action{flex:1 1 44%;border:1px solid var(--line);white-space:normal}
+ .dtz-action .dtz-caption{font-size:11px}
+}
+</style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap topin">
     <div class="logo" onclick="go('home')" style="cursor:pointer">
-      DIRT TRACKER<span>Z</span>
+      DIRT TRACKERS <span>UNITED</span>
       <small>THE DIRT RACING COMMUNITY</small>
     </div>
 
@@ -441,7 +498,7 @@ a{color:var(--gold)}
       <div id="searchdrop" class="searchdrop"></div>
     </div>
 
-    <div class="topactions">
+    <div class="topactions"><div class="dtu-theme-control"><label for="dtuTheme" class="tiny">View</label><select id="dtuTheme" aria-label="Appearance mode"><option value="auto">Auto</option><option value="day">Day</option><option value="night">Night</option></select></div>
       <button class="btn dark" onclick="go('inbox')">
         Inbox
       </button>
@@ -462,7 +519,7 @@ a{color:var(--gold)}
     <nav class="nav" id="nav"></nav>
 
     <div class="card pad" style="margin-top:18px">
-      <div class="eyebrow">DIRT TRACKERZ</div>
+      <div class="eyebrow">DIRT TRACKERS UNITED</div>
       <h3>Racing Community</h3>
       <p class="tiny muted">
         Follow drivers, tracks, creators, series,
@@ -557,7 +614,7 @@ a{color:var(--gold)}
   border-top:1px solid #35373b;
 ">
   <strong style="color:#dfb45c">
-    DIRT TRACKERZ
+    DIRT TRACKERS UNITED
   </strong>
   <p class="tiny">
     THE DIRT RACING COMMUNITY
@@ -573,7 +630,7 @@ a{color:var(--gold)}
 <script>
 "use strict";
 
-/* DIRT TRACKERZ — WEBSITE FUNCTIONS */
+/* DIRT TRACKERS UNITED — WEBSITE FUNCTIONS */
 
 const DTZ_ICONS = {
   home:'house',
@@ -699,11 +756,11 @@ function dtzHome(){
       <div class="dtz-hero-slide" style="background-image:url('images/hero-5.jpg')"></div>
     </div>
     <div class="hero-shade">
-      <div class="eyebrow">WELCOME TO DIRT TRACKERZ</div>
+      <div class="eyebrow">WELCOME TO DIRT TRACKERS UNITED</div>
       <h1>THE HOME OF <span>DIRT TRACK RACING</span></h1>
       <p>One community. Every track. Every driver. Every fan.</p>
       <button class="btn gold" onclick="go('profiles')">
-        EXPLORE DIRT TRACKERZ
+        EXPLORE DIRT TRACKERS UNITED
       </button>
       <button class="btn" onclick="go('tonight')">
         RACING TONIGHT
@@ -751,7 +808,7 @@ function dtzHome(){
 
   <section class="card pad">
     <div class="sectionhead">
-      <h2>EXPLORE DIRT TRACKERZ</h2>
+      <h2>EXPLORE DIRT TRACKERS UNITED</h2>
       <span class="tag">RACING COMMUNITY</span>
     </div>
     <div class="tiles">
@@ -957,7 +1014,7 @@ function dtzOpenTrack(name) {
 
   const main = document.getElementById("main");
   main.innerHTML = `
-    <div class="eyebrow">DIRT TRACKERZ COMMUNITY</div>
+    <div class="eyebrow">DIRT TRACKERS UNITED COMMUNITY</div>
     <h1 class="heading">${dtzEscape(track.name)}</h1>
     <p>${dtzEscape(track.state)}</p>
 
@@ -1023,7 +1080,7 @@ function dtzTracksPage() {
   ];
 
   return `
-    <div class="eyebrow">DIRT TRACKERZ COMMUNITY</div>
+    <div class="eyebrow">DIRT TRACKERS UNITED COMMUNITY</div>
     <h1 class="heading">RACE TRACKS</h1>
     <p>Discover race tracks, explore their events, and follow your favorites.</p>
 
@@ -1154,7 +1211,7 @@ function dtzProfileDetail(){
     <div class="card">
       <div class="profilehero">
         <div class="eyebrow">
-          DIRT TRACKERZ COMMUNITY
+          DIRT TRACKERS UNITED COMMUNITY
         </div>
 
         <div class="profilebar" style="margin-top:14px">
@@ -1282,7 +1339,7 @@ function dtzEventsPage(){
 /* MEDIA CREDENTIAL APPLICATION — LOCAL PREVIEW ONLY
    Production requires authenticated Supabase records, verified media eligibility,
    track/promoter authorization, immutable agreement versions and audit logging. */
-const DTZ_MEDIA_AGREEMENT = "MEDIA SAFETY ACKNOWLEDGMENT & ASSUMPTION OF RISK\n\nI understand that dirt track racing is an inherently dangerous motorsport and that serious bodily injury, permanent disability, or death may occur while attending or covering a racing event.\n\nI acknowledge that race cars, flying debris, loose wheels, equipment failures, collisions, fires, and other unexpected hazards can occur at any time.\n\nI understand that receiving media credentials does not guarantee my safety or authorize me to enter restricted areas without permission.\n\nI accept personal responsibility for remaining alert, maintaining awareness of my surroundings, following all track safety rules, obeying instructions from authorized track officials, and avoiding unsafe positions or conduct.\n\nI acknowledge that my own negligence or failure to follow safety instructions may result in serious injury or death.\n\nI understand that Dirt Trackerz media credential approval does not replace the racetrack's required liability waiver, release form, or on-site credentialing procedures. I must complete all requirements established by the racetrack before receiving access.\n\nBy submitting this application, I acknowledge these risks and voluntarily accept the inherent risks associated with my participation in motorsports media coverage.";
+const DTZ_MEDIA_AGREEMENT = "MEDIA SAFETY ACKNOWLEDGMENT & ASSUMPTION OF RISK\n\nI understand that dirt track racing is an inherently dangerous motorsport and that serious bodily injury, permanent disability, or death may occur while attending or covering a racing event.\n\nI acknowledge that race cars, flying debris, loose wheels, equipment failures, collisions, fires, and other unexpected hazards can occur at any time.\n\nI understand that receiving media credentials does not guarantee my safety or authorize me to enter restricted areas without permission.\n\nI accept personal responsibility for remaining alert, maintaining awareness of my surroundings, following all track safety rules, obeying instructions from authorized track officials, and avoiding unsafe positions or conduct.\n\nI acknowledge that my own negligence or failure to follow safety instructions may result in serious injury or death.\n\nI understand that Dirt Trackers United media credential approval does not replace the racetrack's required liability waiver, release form, or on-site credentialing procedures. I must complete all requirements established by the racetrack before receiving access.\n\nBy submitting this application, I acknowledge these risks and voluntarily accept the inherent risks associated with my participation in motorsports media coverage.";
 const DTZ_MEDIA_AGREEMENT_VERSION = "preview-2026-11-20-v1";
 const DTZ_MEDIA_OUTLETS = ["Dirt on Dirt","Dirt Track Digest","SPEED SPORT","FloRacing","RACER","Motorsport.com","ESPN","FOX Sports"];
 let dtzMediaScrolled = false;
@@ -1317,7 +1374,7 @@ function dtzMediaApplyPage(){
   const event=DTZ_DEMO_EVENTS.find(x=>x.id===dtzSelectedEvent);
   if(!event)return dtzEventsPage();
   dtzMediaScrolled=false;
-  return `<div class="eyebrow">DIRT TRACKERZ / EVENT MEDIA ACCESS</div>
+  return `<div class="eyebrow">DIRT TRACKERS UNITED / EVENT MEDIA ACCESS</div>
   <h1 class="heading">MEDIA CREDENTIAL APPLICATION</h1>
   <div class="dtz-media-banner"><span class="eyebrow">EVENT PRESS ACCESS</span>
     <h2>${dtzEscape(event.title)}</h2>
@@ -1469,7 +1526,7 @@ function dtzTonightStateChange(state){dtzTonightState=state;go('tonight');}
 let dtzCommunityPosts=[];
 let dtzFeedError='';
 function dtzFeedPage(){
- return `<div class="eyebrow">DIRT TRACKERZ COMMUNITY</div><h1 class="heading">SOCIAL FEED</h1>
+ return `<div class="eyebrow">DIRT TRACKERS UNITED COMMUNITY</div><h1 class="heading">SOCIAL FEED</h1>
  <div class="tabs"><button class="btn gold" onclick="go('feed')">All Community Posts</button><button class="btn dark" onclick="go('following-feed')">Following Feed</button></div>
  <div class="card pad"><button class="btn gold small" onclick="go('my-profile');dtzProfileTab='posts';go('my-profile')">Create a Post</button> <button class="btn dark small" onclick="window.dtzLoadCommunityFeed()">Refresh Feed</button></div>
  ${dtzFeedError?`<div class="notice">${dtzEscape(dtzFeedError)}</div>`:''}
@@ -1481,7 +1538,7 @@ function dtzInboxPage(){
   <h1 class="heading">MESSAGES</h1>
   <div class="card pad">
     <h2>Your Inbox</h2>
-    <p class="muted">Private messages between Dirt Trackerz members.</p>
+    <p class="muted">Private messages between Dirt Trackers United members.</p>
     <div id="dtzMessageStatus" class="dtz-status">Loading messages...</div>
     <div id="dtzMessageList"></div>
   </div>
@@ -1499,7 +1556,7 @@ function dtzInboxPage(){
 
 function dtzPartnersPage(){
   return `
-    <div class="eyebrow">DIRT TRACKERZ BUSINESS NETWORK</div>
+    <div class="eyebrow">DIRT TRACKERS UNITED BUSINESS NETWORK</div>
     <h1 class="heading">MARKETING PARTNERS</h1>
 
     <div class="dtz-presenting">
@@ -1514,7 +1571,7 @@ function dtzPartnersPage(){
       </div>
 
       <p class="muted">
-        Dirt Trackerz connects racing fans, drivers,
+        Dirt Trackers United connects racing fans, drivers,
         tracks and creators with businesses that
         support the sport.
       </p>
@@ -1551,7 +1608,7 @@ function dtzPartnersPage(){
 
 function dtzAdminPage(){
   return `
-    <div class="eyebrow">DIRT TRACKERZ MANAGEMENT</div>
+    <div class="eyebrow">DIRT TRACKERS UNITED MANAGEMENT</div>
     <h1 class="heading">OWNER COMMAND CENTER</h1>
 
     <div class="notice">
@@ -1630,7 +1687,7 @@ function dtzMyProfilePage() {
     <div class="dtz-metal-identity">
       <div class="profilebar">
         <button class="dtz-metal-avatar" onclick="dtzUploadProfileImage('avatar')" aria-label="Change profile picture" title="Change profile picture">${avatar}</button>
-        <div class="grow"><h1>${dtzEscape(p.display_name)}</h1><p class="muted">@${dtzEscape(p.username)} · ${dtzEscape(type?.[1]||p.account_type)}</p></div>
+        <div class="grow"><h1>${dtzEscape(p.display_name)}</h1><p class="dtz-profile-bio">${dtzEscape(p.bio||"")}</p><p class="muted">@${dtzEscape(p.username)} · ${dtzEscape(type?.[1]||p.account_type)}</p></div>
         <button class="btn gold" onclick="dtzEditMyProfile()">Edit Profile</button>
       </div>
     </div>
@@ -1740,7 +1797,7 @@ let dtzPeople=[],dtzPeopleFilter='all',dtzPeopleQuery='',dtzFollowedIds=new Set(
 function dtzPeoplePage(){
  const types=['all','fan','driver','media','track','announcer'];
  const filtered=dtzPeople.filter(p=>(dtzPeopleFilter==='all'||p.account_type===dtzPeopleFilter)&&(!dtzPeopleQuery||`${p.display_name||''} ${p.username||''}`.toLowerCase().includes(dtzPeopleQuery.toLowerCase())));
- return `<div class="dtz-discovery-head"><div class="eyebrow">DIRT TRACKERZ COMMUNITY</div><h1>${dtzIcon('search')} PEOPLE I KNOW</h1><p>Discover members and connect with the racing community.</p></div>
+ return `<div class="dtz-discovery-head"><div class="eyebrow">DIRT TRACKERS UNITED COMMUNITY</div><h1>${dtzIcon('search')} PEOPLE I KNOW</h1><p>Discover members and connect with the racing community.</p></div>
  <input class="dtz-find" type="search" aria-label="Search people" placeholder="Search by name or username..." value="${dtzEscape(dtzPeopleQuery)}" oninput="dtzPeopleQuery=this.value;dtzRenderPeopleResults()">
  <div class="dtz-filter">${types.map(t=>`<button class="btn dark small ${dtzPeopleFilter===t?'active':''}" onclick="dtzPeopleFilter='${t}';dtzRenderPeopleResults()">${t==='all'?'All Members':t.charAt(0).toUpperCase()+t.slice(1)}</button>`).join('')}</div>
  <div id="dtzPeopleResults">${dtzPeopleRows(filtered)}</div>`;
@@ -1790,7 +1847,7 @@ function dtzOpenFollowingFeed(){go("following-feed");}
 let dtzFeedFollowingPosts=[];
 let dtzFollowingError="";
 function dtzFollowingFeedPage(){
-  return `<div class="eyebrow">DIRT TRACKERZ</div><h1 class="heading">FOLLOWING FEED</h1>
+  return `<div class="eyebrow">DIRT TRACKERS UNITED</div><h1 class="heading">FOLLOWING FEED</h1>
   <p class="muted">Updates from tracks and community members you follow.</p>
   ${dtzFollowingError?`<div class="notice">${dtzEscape(dtzFollowingError)}</div>`:""}
   ${dtzFeedFollowingPosts.length?dtzFeedFollowingPosts.map(dtzRenderPost).join(""):`<div class="card pad">No posts from followed members yet. Follow drivers, tracks and media to build your feed.</div>`}`;
@@ -1891,7 +1948,7 @@ function openModal(type) {
         style="width:min(95%,540px);max-height:90vh;overflow:auto">
 
         <div class="sectionhead">
-          <h2>DIRT TRACKERZ ACCOUNT</h2>
+          <h2>DIRT TRACKERS UNITED ACCOUNT</h2>
           <button class="btn dark small"
             onclick="closeModal()">Close</button>
         </div>
@@ -1930,7 +1987,7 @@ function dtzAccountView(view) {
     const esc = dtzEscape;
     area.innerHTML = `
       <form id="dtzCompleteProfileForm" onsubmit="dtzSubmitCompleteProfile(event)">
-        <h3>Complete Your Dirt Trackerz Profile</h3>
+        <h3>Complete Your Dirt Trackers United Profile</h3>
         <p class="tiny muted">Finish your profile to enter the community.</p>
         <label>Account Type</label>
         <select id="dtzCompleteType" required>
@@ -2049,7 +2106,7 @@ function dtzAccountView(view) {
 
 
       <p class="tiny muted">
-        New to Dirt Trackerz?
+        New to Dirt Trackers United?
       </p>
 
       <button class="btn dark small"
@@ -2081,7 +2138,7 @@ async function dtzSubmitSignup(event) {
   try {
     const success = await window.dtzAuthSignup(details);
     if (success && form?.isConnected) {
-      form.innerHTML = `<h3>Check Your Email</h3><p>We sent a verification link. Open your email and confirm your account to continue building your Dirt Trackerz profile.</p>`;
+      form.innerHTML = `<h3>Check Your Email</h3><p>We sent a verification link. Open your email and confirm your account to continue building your Dirt Trackers United profile.</p>`;
     }
   } catch (error) {
     console.error("Registration error:", error);
@@ -2310,7 +2367,7 @@ window.dtzSaveCompletedProfile = async function(details) {
   if (metadataError) throw new Error("Profile saved, but setup status could not be updated: " + getErrorMessage(metadataError));
   setAuthUser(data.user);
   await routeToProfileIfNeeded(data.user);
-  authMessage("Your Dirt Trackerz profile is ready!");
+  authMessage("Your Dirt Trackers United profile is ready!");
 };
 
 window.dtzAuthSignup = async function(details) {
@@ -2352,13 +2409,13 @@ window.dtzAuthSignup = async function(details) {
 
   if (data.session && data.user) {
     setAuthUser(data.user);
-    authMessage("Welcome to Dirt Trackerz!");
+    authMessage("Welcome to Dirt Trackers United!");
     await routeToProfileIfNeeded(data.user);
     return true;
   } else {
     authMessage(
       "Check your email for a confirmation link " +
-      "to activate your Dirt Trackerz account."
+      "to activate your Dirt Trackers United account."
     );
     return true;
   }
@@ -2383,7 +2440,7 @@ window.dtzAuthSignin = async function(email, password) {
 
 window.dtzForgotPassword = async function () {
   const emailField = document.getElementById("dtzSigninEmail");
-  const email = emailField?.value?.trim() || prompt("Enter the email address for your Dirt Trackerz account:");
+  const email = emailField?.value?.trim() || prompt("Enter the email address for your Dirt Trackers United account:");
   if (!email) return;
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
@@ -2398,7 +2455,7 @@ window.dtzForgotPassword = async function () {
 };
 
 window.dtzResetPassword = async function () {
-  const password = prompt("Enter your new Dirt Trackerz password (at least 10 characters):");
+  const password = prompt("Enter your new Dirt Trackers United password (at least 10 characters):");
 
   if (password === null) return;
 
@@ -2667,7 +2724,7 @@ initializeAuth().catch(error => {
 </script>
 
 <style>
-/* DIRT TRACKERZ ACCOUNT WINDOW UPGRADE */
+/* DIRT TRACKERS UNITED ACCOUNT WINDOW UPGRADE */
 #modalroot .modalbg > .card {
   width: min(94vw, 460px) !important;
   padding: 28px !important;
@@ -2745,5 +2802,52 @@ initializeAuth().catch(error => {
 }
 </style>
 
+
+<script>
+/* Automatic sunrise/sunset by visitor location, with manual override.
+   Location is optional; fallback uses local clock (7 AM–7 PM). */
+(function(){
+ const key="dtu-theme-preference";
+ const root=document.body;
+ const control=document.getElementById("dtuTheme");
+ let mode="auto", coords=null;
+ try{mode=localStorage.getItem(key)||"auto"}catch(e){}
+ if(!["auto","day","night"].includes(mode))mode="auto";
+ control.value=mode;
+ function sunUTC(date,lat,lon,rise){
+   const rad=Math.PI/180, dayStart=new Date(date.getFullYear(),0,0);
+   const n=Math.floor((date-dayStart)/86400000);
+   const lngHour=lon/15, t=n+((rise?6:18)-lngHour)/24;
+   const M=0.9856*t-3.289;
+   const L=(M+1.916*Math.sin(M*rad)+0.020*Math.sin(2*M*rad)+282.634+360)%360;
+   let RA=(Math.atan(0.91764*Math.tan(L*rad))/rad+360)%360;
+   RA=(RA+Math.floor(L/90)*90-Math.floor(RA/90)*90)/15;
+   const sinDec=0.39782*Math.sin(L*rad),cosDec=Math.cos(Math.asin(sinDec));
+   const cosH=(Math.cos(90.833*rad)-sinDec*Math.sin(lat*rad))/(cosDec*Math.cos(lat*rad));
+   if(cosH>1)return null;
+   if(cosH< -1)return null;
+   const H=((rise?360-Math.acos(cosH)/rad:Math.acos(cosH)/rad)/15);
+   const T=H+RA-0.06571*t-6.622;
+   const UT=(T-lngHour+24)%24;
+   const utcMidnight=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate());
+   return utcMidnight+UT*3600000;
+ }
+ function update(){
+   let day;
+   if(mode!=="auto")day=mode==="day";
+   else if(coords){
+     const now=new Date(),rise=sunUTC(now,coords.lat,coords.lon,true),set=sunUTC(now,coords.lat,coords.lon,false);
+     day=rise!==null&&set!==null ? now.getTime()>=rise&&now.getTime()<set : now.getHours()>=7&&now.getHours()<19;
+   }else{const h=new Date().getHours();day=h>=7&&h<19}
+   root.dataset.theme=day?"day":"night";
+   root.dataset.themePreference=mode;
+ }
+ control.addEventListener("change",()=>{mode=control.value;try{localStorage.setItem(key,mode)}catch(e){}update()});
+ update();setInterval(update,60000);
+ if(navigator.geolocation){
+   navigator.geolocation.getCurrentPosition(p=>{coords={lat:p.coords.latitude,lon:p.coords.longitude};update()},()=>{}, {enableHighAccuracy:false,timeout:6000,maximumAge:86400000});
+ }
+})();
+</script>
 </body>
 </html>
