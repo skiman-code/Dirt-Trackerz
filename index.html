@@ -1477,34 +1477,25 @@ function dtzFeedPage(){
 }
 
 function dtzInboxPage(){
-  return `
-    <div class="eyebrow">COMMUNITY COMMUNICATION</div>
-    <h1 class="heading">MESSAGES</h1>
-
-    <div class="notice">
-      Private messaging is not active yet.
-      Messages will only be delivered when the
-      secure messaging database is connected.
-    </div>
-
-    <div class="card pad">
-      <h2>Your Inbox</h2>
-      <p class="muted">
-        Communicate with drivers, tracks, media creators,
-        streaming partners, announcers and other members.
-      </p>
-
-      <div class="info">
-        <h3>In-App Notifications</h3>
-        <p>
-          New messages, followed profile updates,
-          event announcements and rainout notices
-          will appear here.
-        </p>
-      </div>
-    </div>
-  `;
+  return `<div class="eyebrow">COMMUNITY COMMUNICATION</div>
+  <h1 class="heading">MESSAGES</h1>
+  <div class="card pad">
+    <h2>Your Inbox</h2>
+    <p class="muted">Private messages between Dirt Trackerz members.</p>
+    <div id="dtzMessageStatus" class="dtz-status">Loading messages...</div>
+    <div id="dtzMessageList"></div>
+  </div>
+  <div class="card pad">
+    <h2>New Message</h2>
+    <label for="dtzMessageRecipient">Choose a member</label>
+    <select class="field" id="dtzMessageRecipient"><option value="">Loading members...</option></select>
+    <label for="dtzMessageBody" style="display:block;margin-top:12px">Message</label>
+    <textarea class="field" id="dtzMessageBody" rows="4" maxlength="4000"></textarea>
+    <button class="btn gold" style="margin-top:12px" onclick="window.dtzSendMessage?.()">Send Message</button>
+  </div>`;
 }
+
+
 
 function dtzPartnersPage(){
   return `
@@ -1835,6 +1826,7 @@ function go(page) {
 
   dtzRenderNavigation();
   if(page==='people')window.dtzLoadPeople?.();
+  if(page==='inbox')window.dtzLoadInbox?.();
   if(page==='feed')window.dtzLoadCommunityFeed?.();
   if(page==='following-feed')window.dtzLoadFollowingFeed?.();
   window.scrollTo(0, 0);
@@ -2176,6 +2168,63 @@ const supabase = createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
+
+// Messages use the confirmed public.messages schema.
+window.dtzLoadInbox=async function(){
+ const status=document.getElementById('dtzMessageStatus');
+ const list=document.getElementById('dtzMessageList');
+ const picker=document.getElementById('dtzMessageRecipient');
+ if(!status||!list||!picker)return;
+ try{
+  const {data:{user},error:authError}=await supabase.auth.getUser();
+  if(authError)throw authError;
+  if(!user){status.textContent='Sign in to read and send private messages.';picker.innerHTML='<option value="">Sign in first</option>';return;}
+  const [messages,members]=await Promise.all([
+   supabase.from('messages').select('id,sender_id,recipient_id,message_text,created_at,read_at').or(`sender_id.eq.${user.id},recipient_id.eq.${user.id}`).order('created_at',{ascending:false}).limit(100),
+   supabase.from('profiles').select('id,display_name,username').neq('id',user.id).order('display_name').limit(200)
+  ]);
+  if(messages.error)throw messages.error;
+  if(members.error)throw members.error;
+  const people=members.data||[];
+  const names=new Map(people.map(p=>[p.id,p.display_name||p.username||'Member']));
+  const previous=picker.value;
+  picker.replaceChildren(new Option('Select a member',''));
+  for(const person of people)picker.add(new Option(person.display_name||person.username||'Member',person.id));
+  if(people.some(p=>p.id===previous))picker.value=previous;
+  list.replaceChildren();
+  const rows=messages.data||[];
+  status.textContent=rows.length?`${rows.length} recent messages`:'No messages yet.';
+  for(const msg of rows){
+   const outgoing=msg.sender_id===user.id;
+   const other=outgoing?msg.recipient_id:msg.sender_id;
+   const box=document.createElement('div');box.className='info';box.style.marginBottom='10px';
+   const heading=document.createElement('strong');heading.textContent=(outgoing?'To: ':'From: ')+(names.get(other)||'Member');
+   const body=document.createElement('p');body.textContent=msg.message_text;
+   const date=document.createElement('small');date.className='muted';date.textContent=new Date(msg.created_at).toLocaleString();
+   box.append(heading,body,date);list.append(box);
+  }
+  // Reading the inbox marks received messages as read; the database trigger sets expiry.
+  for(const msg of rows.filter(m=>m.recipient_id===user.id&&!m.read_at)){
+   const {error}=await supabase.from('messages').update({read_at:new Date().toISOString()}).eq('id',msg.id).eq('recipient_id',user.id).is('read_at',null);
+   if(error)console.warn('Read status:',error.message);
+  }
+ }catch(err){status.textContent='Could not load messages: '+(err.message||String(err));}
+};
+window.dtzSendMessage=async function(){
+ const picker=document.getElementById('dtzMessageRecipient');
+ const field=document.getElementById('dtzMessageBody');
+ const recipient=picker?.value;const message_text=field?.value.trim();
+ if(!recipient||!message_text){authMessage('Select a member and enter a message.');return;}
+ try{
+  const {data:{user},error:authError}=await supabase.auth.getUser();
+  if(authError)throw authError;
+  if(!user){openModal('account');return;}
+  if(recipient===user.id)throw Error('You cannot message yourself.');
+  const {error}=await supabase.from('messages').insert({sender_id:user.id,recipient_id:recipient,message_text});
+  if(error)throw error;
+  field.value='';authMessage('Message sent.');await window.dtzLoadInbox();
+ }catch(err){authMessage('Message not sent: '+(err.message||String(err)));}
+};
 
 const siteURL =
   "https://skiman-code.github.io/Dirt-Trackerz/";
